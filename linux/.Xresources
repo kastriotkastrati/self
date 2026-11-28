@@ -1,0 +1,5 @@
+#if WIDTH == 1920 && HEIGHT == 1200
+Xft.dpi: 121
+#else
+Xft.dpi: 96
+#endif

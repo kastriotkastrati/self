@@ -1,0 +1,6 @@
+#!/bin/sh
+# Don't switch to laptop-only while HDMI is still plugged in. The external
+# monitor drops hot-plug for ~1s whenever it (re)syncs, which otherwise makes
+# autorandr turn HDMI off. Wait that out; exit 0 (= block) if HDMI is back.
+sleep 2
+cat /sys/class/drm/card*-HDMI-A-*/status | grep -qx connected

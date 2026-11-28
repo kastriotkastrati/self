@@ -149,6 +149,17 @@ set $ws8 "8"
 set $ws9 "9"
 set $ws10 "10"
 
+workspace $ws1 output eDP
+workspace $ws2 output HDMI-A-0
+workspace $ws3 output HDMI-A-0
+workspace $ws4 output HDMI-A-0
+workspace $ws5 output HDMI-A-0
+workspace $ws6 output HDMI-A-0
+workspace $ws7 output HDMI-A-0
+workspace $ws8 output HDMI-A-0
+workspace $ws9 output HDMI-A-0
+workspace $ws10 output HDMI-A-0
+
 # switch to workspace
 bindsym $mod+1 workspace number $ws1
 bindsym $mod+i workspace number $ws2
@@ -233,6 +244,7 @@ bindsym $mod+SHIFT+x exec "maim -s | xclip -selection clipboard -t image/png"
 bindsym $mod+comma exec --no-startup-id $HOME/.config/i3/switch-user.sh 1
 bindsym $mod+slash exec --no-startup-id $HOME/.config/i3/switch-user.sh 2
 bindsym $mod+Shift+d exec --no-startup-id $HOME/.config/i3/set-dpi.sh
+bindsym $mod+Shift+m exec --no-startup-id autorandr --change --force
 
 exec_always --no-startup-id xset s off -dpms
 exec --no-startup-id "xmodmap $HOME/.Xmodmap"

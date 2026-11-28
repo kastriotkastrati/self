@@ -1,0 +1,4 @@
+#!/bin/sh
+# Re-evaluate ~/.Xresources after a layout change: Xft.dpi is picked from the
+# total screen size (121 for the laptop panel alone, 96 when docked).
+xrdb -merge "$HOME/.Xresources"
