@@ -227,53 +227,6 @@ codex() {
   esac
 }
 
-piw() {
-  if [[ ! "${1:-}" =~ ^[0-9]+$ || ${#1} -gt 7 ]]; then
-    print -u2 "pi: context size must be a number in thousands, e.g. 'piw 200 high sonnet'"
-    return 2
-  fi
-  local window_k=$(( 10#$1 ))
-  shift
-  if [[ $window_k -lt 40 ]]; then
-    print -u2 "pi: context size must be at least 40 (40,000 tokens)"
-    return 2
-  fi
-  local thinking_args=()
-  case "${1:-}" in
-    off|minimal|low|medium|high|xhigh|max)
-      thinking_args=(--thinking "$1")
-      shift
-      ;;
-  esac
-  if [[ -z "${1:-}" || "$1" == -* ]]; then
-    print -u2 "pi: pick a model — 'piw <N-thousand> [effort] <model> [pi options]'"
-    return 2
-  fi
-  local model="$1"
-  shift
-  command pi --context-window "$(( window_k * 1000 ))" --model "$model" "${thinking_args[@]}" "$@"
-}
-
-pi() {
-  if [[ $# -eq 0 ]]; then
-    print -u2 "pi: pick a context window — pi200 / pi300 / pi500 / pi1m, or 'piw <N-thousand> [effort] <model>'"
-    return 2
-  fi
-  case "${1:-}" in
-    fable)
-      shift
-      piw 1000 claude-code/claude-fable-5-1 "$@"
-      ;;
-    astra|gpt6-astra|gpt-6-astra)
-      shift
-      piw 300 openai-codex/gpt-6-astra "$@"
-      ;;
-    *)
-      command pi "$@"
-      ;;
-  esac
-}
-
 opencode-old() {
   local wid=$ALACRITTY_WINDOW_ID
   [[ -n $wid ]] || { command opencode "$@"; return; }
@@ -335,10 +288,11 @@ alias claude1m='claudew 1000'
 alias codex300='codexw 300'
 alias codex500='codexw 500'
 alias codex1m='codexw 1000'
-alias pi200='piw 200'
-alias pi300='piw 300'
-alias pi500='piw 500'
-alias pi1m='piw 1000'
+alias pi='p'
+alias pi200='p200'
+alias pi300='p300'
+alias pi500='p500'
+alias pi1m='p1m'
 
 
 
